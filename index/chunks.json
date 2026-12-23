@@ -1,0 +1,56 @@
+[
+  {
+    "file": "sample.pdf",
+    "page": 1,
+    "text": "Sample Knowledge Base • Synthetic content for RAG testing Page 1 Sample Knowledge Base A fictional reference document for retrieval-augmented generation (RAG) experiments Document overview This document contains intentionally fictional but internally consistent information about Northstar Community Labs, a small organization that operates learning spaces and environmental projects. It is designed for testing PDF ingestion, text extraction, chunking, embedding generation, semantic search, and question answering. None of the organizations, people, addresses, or figures below should be treated as real-world facts. 1. Organization profile Northstar Community Labs (NCL) was established in 2021 in the fictional town of Lakebridge. Its stated mission is to make practical science education accessible to students, families, and local small businesses. NCL runs workshops, maintains a shared equipment room, and publishes short field reports about energy use and urban gardening. Main programs Program Purpose Typical duration Open Bench Supervised access to basic science tools and worktables. 2",
+    "chunk_id": 0
+  },
+  {
+    "file": "sample.pdf",
+    "page": 1,
+    "text": "equipment room, and publishes short field reports about energy use and urban gardening. Main programs Program Purpose Typical duration Open Bench Supervised access to basic science tools and worktables. 2 hours Green Block Community gardening and composting demonstrations. 6 weeks Data Saturdays Introductory sessions on spreadsheets, Python, and charts. 4 sessions 2. Facilities and operating details The Lakebridge Learning Hub is the organization’s primary facility. It contains a small computer room with 18 workstations, a workshop area with 12 shared benches, and a demonstration garden measuring approximately 240 square metres. The computer room is reserved for Data Saturdays on the first and third Saturday of each month. On other days, it may be booked by partner groups with at least three business days of notice. The equipment room lends digital thermometers, soil moisture meters, hand lenses, and portable power meters. Borrowers must record the item ID, collection date, expected return",
+    "chunk_id": 1
+  },
+  {
+    "file": "sample.pdf",
+    "page": 1,
+    "text": "three business days of notice. The equipment room lends digital thermometers, soil moisture meters, hand lenses, and portable power meters. Borrowers must record the item ID, collection date, expected return date, and a contact email in the checkout log. Portable power meters have a standard loan period of five days; all other tools may be borrowed for up to seven days.",
+    "chunk_id": 2
+  },
+  {
+    "file": "sample.pdf",
+    "page": 2,
+    "text": "Sample Knowledge Base • Synthetic content for RAG testing Page 2 Operations and Project Notes Continuation of the fictional Northstar Community Labs knowledge base 3. Green Block project Green Block is a six-week community project that teaches residents how to grow herbs and leafy vegetables in compact spaces. Each cohort meets once per week. The project uses three demonstration plots: Plot Cedar, Plot Finch, and Plot Willow. Cedar receives the most direct afternoon sunlight, Finch is partially shaded by a wall, and Willow is fitted with a simple drip-irrigation line. Example monitoring observations Plot Weekly water use Common plants Observation Cedar 18 litres Basil, spinach Soil dries faster after sunny days. Finch 13 litres Mint, coriander Leaves remain cooler in afternoon shade. Willow 15 litres Lettuce, basil Drip line reduces missed watering. These figures are illustrative averages collected during a fictional spring cohort. They are not universal watering recommendations. The",
+    "chunk_id": 3
+  },
+  {
+    "file": "sample.pdf",
+    "page": 2,
+    "text": "afternoon shade. Willow 15 litres Lettuce, basil Drip line reduces missed watering. These figures are illustrative averages collected during a fictional spring cohort. They are not universal watering recommendations. The project coordinator asks volunteers to check soil moisture before watering rather than following the table blindly. 4. Data Saturdays curriculum Data Saturdays introduces learners to basic data handling through a small sample dataset. The four sessions cover: (1) identifying columns, rows, and data types; (2) cleaning missing or inconsistent values; (3) calculating simple summaries such as mean and median; and (4) creating a chart and explaining what it does not show. Participants use a fictional dataset containing daily temperature, rainfall, and visitor counts. 5. People and responsibilities Mira Sen — Program Coordinator: schedules workshops, confirms facilitators, and maintains the annual program calendar. Dev Malik — Equipment Lead: manages the checkout log, checks returned tools, and reports damaged equipment. Leena Roy",
+    "chunk_id": 4
+  },
+  {
+    "file": "sample.pdf",
+    "page": 2,
+    "text": "Program Coordinator: schedules workshops, confirms facilitators, and maintains the annual program calendar. Dev Malik — Equipment Lead: manages the checkout log, checks returned tools, and reports damaged equipment. Leena Roy — Data Educator: prepares Data Saturdays exercises and reviews participant feedback. For equipment questions, the documented first contact is Dev Malik. For workshop registration or schedule changes, contact Mira Sen.",
+    "chunk_id": 5
+  },
+  {
+    "file": "sample.pdf",
+    "page": 3,
+    "text": "Sample Knowledge Base • Synthetic content for RAG testing Page 3 Reference Guide and FAQ Quick facts, policies, and sample questions for retrieval testing 6. Policies and reference facts Topic Documented rule or fact Workshop registration Registration closes at 5:00 p.m. two days before a workshop. Cancellation Participants should cancel at least 24 hours before the session. Equipment return Borrowed equipment must be returned during staffed hours. Late equipment A borrower should email the Equipment Lead if an item will be late. Accessibility The Learning Hub entrance is step-free; room layout can be adjusted on request. Project reporting Green Block volunteers submit a short observation note every Friday. 7. Frequently asked questions Q: When does the computer room host Data Saturdays? A: On the first and third Saturday of each month. Q: How long can someone borrow a portable power meter? A: The standard loan period is five days. Q:",
+    "chunk_id": 6
+  },
+  {
+    "file": "sample.pdf",
+    "page": 3,
+    "text": "Saturdays? A: On the first and third Saturday of each month. Q: How long can someone borrow a portable power meter? A: The standard loan period is five days. Q: Which Green Block plot has drip irrigation? A: Plot Willow. Q: Who handles equipment checkout questions? A: Dev Malik, the Equipment Lead. Q: What should a volunteer do before watering a plot? A: Check soil moisture instead of relying only on the example water-use figures. 8. Suggested RAG test prompts Use these questions to check whether your pipeline retrieves the correct passages: “What are the three Green Block plots?”; “Who should I contact about a damaged tool?”; “How many workstations are in the computer room?”; “When does registration close?”; “Which program teaches spreadsheet and Python basics?”; and “Why should volunteers check soil moisture before watering?” End of document. All names, places, measurements, schedules, and policies in this sample are fictional",
+    "chunk_id": 7
+  },
+  {
+    "file": "sample.pdf",
+    "page": 3,
+    "text": "program teaches spreadsheet and Python basics?”; and “Why should volunteers check soil moisture before watering?” End of document. All names, places, measurements, schedules, and policies in this sample are fictional and were created solely for software testing.",
+    "chunk_id": 8
+  }
+]

@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 import urllib.error
 import urllib.request
 
@@ -8,7 +9,7 @@ from indexer import DEFAULT_INDEX_DIR, load_index
 from retriever import format_results, retrieve
 
 DEFAULT_OLLAMA_URL = "http://localhost:11434/api/chat"
-DEFAULT_LLM_MODEL = "qwen2.5:0.5b"
+DEFAULT_LLM_MODEL = "qwen2.5-coder:3b"
 DEFAULT_TOP_K = 3
 DEFAULT_MIN_SCORE = 0.25
 
@@ -148,7 +149,11 @@ def main() -> None:
         print_response(resp, show_sources=not args.no_sources, show_prompt=args.show_prompt)
 
     if args.question:
-        handle(args.question)
+        try:
+            handle(args.question)
+        except (RuntimeError, ValueError) as e:
+            print(f"Error: {e}", file=sys.stderr)
+            sys.exit(1)
         return
 
     print("DocuQA interactive mode (type 'exit' or 'quit' to stop).")
@@ -164,8 +169,8 @@ def main() -> None:
             break
         try:
             handle(q)
-        except RuntimeError as e:
-            print(f"\nError: {e}")
+        except (RuntimeError, ValueError) as e:
+            print(f"\nError: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

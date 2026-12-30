@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 
@@ -82,12 +83,66 @@ def load_index(index_dir: str = DEFAULT_INDEX_DIR) -> tuple[np.ndarray, list[dic
     return embeddings, chunks
 
 
-if __name__ == "__main__":
-    embeddings, chunks = build_index("data/sample.pdf")
-    save_index(embeddings, chunks)
+def resolve_pdf_paths(paths: list[str]) -> list[str]:
+    """Expand file/directory inputs into a sorted list of PDF file paths."""
+    pdf_files: list[str] = []
+    for path in paths:
+        if os.path.isdir(path):
+            for entry in sorted(os.listdir(path)):
+                full_path = os.path.join(path, entry)
+                if os.path.isfile(full_path) and entry.lower().endswith(".pdf"):
+                    pdf_files.append(full_path)
+        elif os.path.isfile(path):
+            pdf_files.append(path)
+        else:
+            raise FileNotFoundError(f"Path not found: {path}")
 
-    loaded_embeddings, loaded_chunks = load_index()
-    print(f"Saved & loaded index from '{DEFAULT_INDEX_DIR}/'")
+    if not pdf_files:
+        raise ValueError("No PDF files found in the provided path(s).")
+
+    return pdf_files
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build and save a vector index from one or more PDFs.")
+    parser.add_argument(
+        "pdfs",
+        nargs="*",
+        default=["data/sample.pdf"],
+        help="PDF file(s) or directory paths to index (default: data/sample.pdf).",
+    )
+    parser.add_argument(
+        "--index",
+        default=DEFAULT_INDEX_DIR,
+        help=f"Output index directory (default: {DEFAULT_INDEX_DIR}).",
+    )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=DEFAULT_CHUNK_SIZE,
+        help=f"Words per chunk (default: {DEFAULT_CHUNK_SIZE}).",
+    )
+    parser.add_argument(
+        "--overlap",
+        type=int,
+        default=DEFAULT_OVERLAP,
+        help=f"Overlapping words between chunks (default: {DEFAULT_OVERLAP}).",
+    )
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    pdf_files = resolve_pdf_paths(args.pdfs)
+    embeddings, chunks = build_index(
+        pdf_files,
+        chunk_size=args.chunk_size,
+        overlap=args.overlap,
+    )
+    save_index(embeddings, chunks, index_dir=args.index)
+
+    loaded_embeddings, loaded_chunks = load_index(index_dir=args.index)
+    print(f"Indexed {len(pdf_files)} PDF(s) into '{args.index}/'")
     print(f"Embeddings shape: {loaded_embeddings.shape}, dtype: {loaded_embeddings.dtype}")
     print(f"Chunks count: {len(loaded_chunks)}")
     print(f"Sample metadata: id={loaded_chunks[0]['chunk_id']}, file={loaded_chunks[0]['file']}, page={loaded_chunks[0]['page']}")

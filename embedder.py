@@ -52,5 +52,5 @@ if __name__ == "__main__":
         model=model,
     )
     scores = vecs @ vecs[0]
-    # print(f"Shape: {vecs.shape}, dtype: {vecs.dtype}")
-    # print(f"Scores vs query[0]: {np.round(scores, 4)}")
+    print(f"Shape: {vecs.shape}, dtype: {vecs.dtype}")
+    print(f"Scores vs query[0]: {np.round(scores, 4)}")

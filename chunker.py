@@ -7,7 +7,7 @@ def load_pdf(path):
         return [(i+1, page.get_text()) for i,page in enumerate(doc)]
 
 
-def chunk_text(text,chunk_size=500,overlap=100):
+def chunk_text(text, chunk_size=150, overlap=30):
     if chunk_size <= 0:
         raise ValueError("Invalid chunk size")
 
@@ -26,7 +26,7 @@ def chunk_text(text,chunk_size=500,overlap=100):
     return chunks
 
 
-def build_chunks(path,chunk_size=500,overlap=100):
+def build_chunks(path, chunk_size=150, overlap=30):
     if not os.path.isfile(path):
         raise FileNotFoundError(f"File Not Found: {path}")
     
@@ -44,6 +44,6 @@ def build_chunks(path,chunk_size=500,overlap=100):
     return all_chunks
 
 if __name__ == "__main__":
-    chunks = build_chunks("data/sample.pdf",500,60)
-    print("Total chunks: ",len(chunks))
+    chunks = build_chunks("data/sample.pdf", 150, 30)
+    print("Total chunks: ", len(chunks))
     print(chunks[0])

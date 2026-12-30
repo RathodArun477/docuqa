@@ -14,7 +14,7 @@ Make sure Ollama is running and the model is pulled:
 
 ```bash
 ollama serve
-ollama pull qwen2.5-coder:3b
+ollama pull qwen2.5:3b
 ```
 
 ## Usage
@@ -44,7 +44,7 @@ python qa.py
 
 Common flags:
 - `--index index` — path to the index directory
-- `--llm-model qwen2.5-coder:3b` — Ollama model name
+- `--llm-model qwen2.5:3b` — Ollama model name
 - `--top-k 3` — number of chunks to retrieve
 - `--min-score 0.25` — minimum cosine similarity threshold
 - `--no-sources` — hide source excerpts

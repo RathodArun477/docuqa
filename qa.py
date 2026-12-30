@@ -9,7 +9,7 @@ from indexer import DEFAULT_INDEX_DIR, load_index
 from retriever import format_results, retrieve
 
 DEFAULT_OLLAMA_URL = "http://localhost:11434/api/chat"
-DEFAULT_LLM_MODEL = "qwen2.5-coder:3b"
+DEFAULT_LLM_MODEL = "qwen2.5:3b"
 DEFAULT_TOP_K = 3
 DEFAULT_MIN_SCORE = 0.25
 

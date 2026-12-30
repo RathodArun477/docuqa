@@ -48,4 +48,19 @@ Common flags:
 - `--top-k 3` — number of chunks to retrieve
 - `--min-score 0.25` — minimum cosine similarity threshold
 - `--no-sources` — hide source excerpts
+- `--no-stream` — wait for the full response before printing (streaming is enabled by default)
 - `--show-prompt` — print the grounded prompt sent to Ollama
+
+### 3. Evaluate retrieval & answers
+
+Run retrieval evaluation against `eval_questions.json`:
+
+```bash
+python eval.py
+```
+
+Also evaluate end-to-end LLM answers and citations via Ollama:
+
+```bash
+python eval.py --with-llm
+```

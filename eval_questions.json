@@ -1,0 +1,62 @@
+[
+  {
+    "question": "How long can I borrow a portable power meter?",
+    "expect_answerable": true,
+    "expected_pages": [1, 3],
+    "expected_keywords": ["five days"]
+  },
+  {
+    "question": "When is the computer room used for Data Saturdays?",
+    "expect_answerable": true,
+    "expected_pages": [1, 3],
+    "expected_keywords": ["first", "third", "saturday"]
+  },
+  {
+    "question": "What are the three Green Block plots?",
+    "expect_answerable": true,
+    "expected_pages": [2],
+    "expected_keywords": ["cedar", "finch", "willow"]
+  },
+  {
+    "question": "Which Green Block plot has drip irrigation?",
+    "expect_answerable": true,
+    "expected_pages": [2, 3],
+    "expected_keywords": ["willow"]
+  },
+  {
+    "question": "Who should I contact about a damaged tool?",
+    "expect_answerable": true,
+    "expected_pages": [2, 3],
+    "expected_keywords": ["dev malik"]
+  },
+  {
+    "question": "How many workstations are in the computer room?",
+    "expect_answerable": true,
+    "expected_pages": [1],
+    "expected_keywords": ["18"]
+  },
+  {
+    "question": "When does workshop registration close?",
+    "expect_answerable": true,
+    "expected_pages": [3],
+    "expected_keywords": ["5:00", "two days"]
+  },
+  {
+    "question": "Which program teaches spreadsheet and Python basics?",
+    "expect_answerable": true,
+    "expected_pages": [1],
+    "expected_keywords": ["data saturdays"]
+  },
+  {
+    "question": "How do volcanoes erupt?",
+    "expect_answerable": false,
+    "expected_pages": [],
+    "expected_keywords": []
+  },
+  {
+    "question": "What is the capital city of France?",
+    "expect_answerable": false,
+    "expected_pages": [],
+    "expected_keywords": []
+  }
+]
